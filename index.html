@@ -625,6 +625,9 @@ code {
           <span>Hide sold-out items</span>
         </label>
       </div>
+<div id="brandPills" class="chips" role="group" aria-label="Brand filter" style="margin-top:12px"></div>
+      <script>document.addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("brandSelect"),w=document.getElementById("brandPills");["ALL","Alo Yoga","Lululemon"].forEach(n=>{const o=[...s.options].find(x=>x.value.toLowerCase()===n.toLowerCase()||(n==="Alo Yoga"&&x.value.toLowerCase()==="alo"));if(!o&&n!=="ALL")s.add(new Option(n,n));const v=o?o.value:n,b=document.createElement("button");b.type="button";b.className="chip";b.style.cssText="padding:12px 22px;font-size:16px";b.textContent=n==="ALL"?"All Brands":n;b.dataset.value=v;b.addEventListener("click",()=>{s.value=v;s.dispatchEvent(new Event("change",{bubbles:true}));});w.appendChild(b);});const sync=()=>w.querySelectorAll("button").forEach(b=>{const on=b.dataset.value===s.value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});s.addEventListener("change",sync);document.getElementById("resetFiltersBtn").addEventListener("click",sync);sync();});</script>
+      
     </section>
 
     <section class="results-bar">
