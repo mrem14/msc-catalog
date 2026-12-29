@@ -540,7 +540,19 @@ code {
   .hero { grid-template-columns: 1fr; }
   .search-row { grid-template-columns: 1fr 1fr; }
 }
-
+    
+.group-header {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--cobalt-glow);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chrome-hi);
+}
   </style>
 </head>
 <body>
@@ -582,6 +594,9 @@ code {
     </section>
 
     <section id="catalog" class="controls">
+      <div id="collectionStrip" class="chips" role="group" aria-label="Collections">
+  <button class="chip active" data-category="ALL" type="button">All</button>
+</div>
       <div class="search-row">
         <input id="searchInput" type="search" placeholder="Search SKU, brand, colorway, or item..." autocomplete="off" />
         <select id="categorySelect" aria-label="Filter by category">
@@ -1689,20 +1704,48 @@ code {
   if (cfg.dispatchNote) el.dispatchNote.textContent = cfg.dispatchNote;
   el.heroTotal.textContent = `${items.length} ITEMS`;
 
-  const unique = (arr) => [...new Set(arr.filter(Boolean))].sort();
+  const unique = (arr) => [...new Set(arr.filter(Boolean))].sort(); 
+  
   unique(items.map((i) => i.category)).forEach((c) => {
     const opt = document.createElement("option");
     opt.value = c;
     opt.textContent = c;
     el.categorySelect.appendChild(opt);
   });
-  unique(items.map((i) => i.brand)).forEach((b) => {
+ const collectionStrip = document.getElementById("collectionStrip");
+
+  unique(items.map((i) => i.category)).forEach((c) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.dataset.category = c;
+    btn.textContent = c;
+    collectionStrip.appendChild(btn);
+  });
+
+  collectionStrip.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    const cat = btn.dataset.category;
+    state.category = cat;
+    el.categorySelect.value = cat;
+    collectionStrip.querySelectorAll(".chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.category === cat);
+    });
+    renderGrid();
+  });
+
+  el.categorySelect.addEventListener("change", (e) => {
+    collectionStrip.querySelectorAll(".chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.category === e.target.value);
+    });
+  }); 
+unique(items.map((i) => i.brand)).forEach((b) => {
     const opt = document.createElement("option");
     opt.value = b;
     opt.textContent = b;
     el.brandSelect.appendChild(opt);
   });
-
   function isSelected(id, size) {
     return state.selections.some((s) => s.id === id && s.size === size);
   }
