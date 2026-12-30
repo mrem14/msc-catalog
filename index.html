@@ -537,6 +537,21 @@ code {
 .drawer-actions .btn { flex: 1; justify-content: center; }
 .feedback { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: var(--ok); }
 
+
+.hero-banner {
+  margin: 28px 0 24px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; }
   .search-row { grid-template-columns: 1fr 1fr; }
@@ -562,7 +577,7 @@ code {
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="MSC Home">
-        <img src="assets/msc-logo.png" alt="MSC logo" class="brand-logo" />
+        <img src="assets/msc-logo.png" alt="MSC logo" class="brand-logo" onerror="this.style.display='none'" />
       </a>
 
       <nav class="nav-links">
@@ -1918,6 +1933,7 @@ unique(items.map((i) => i.brand)).forEach((b) => {
     state.q = ""; state.category = "ALL"; state.brand = "ALL"; state.status = "ALL"; state.sort = "default"; state.hideSoldOut = false;
     el.searchInput.value = ""; el.categorySelect.value = "ALL"; el.brandSelect.value = "ALL"; el.sortSelect.value = "default"; el.hideSoldOutToggle.checked = false;
     el.statusChips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.status === "ALL"));
+    collectionStrip?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.category === "ALL"));
     renderGrid();
   });
 
