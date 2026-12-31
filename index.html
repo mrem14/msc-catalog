@@ -147,7 +147,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 .price-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
 .card-size-section { display: grid; gap: 7px; margin-top: auto; }
 .size-label { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 600; color: #71666a; }
-.sizes { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-content: start; gap: 6px; }
+.sizes { display: grid; grid-template-columns: repeat(var(--size-columns,5),minmax(0,1fr)); align-content: start; gap: 6px; }
 .size-btn {
   border: 1px solid #eed1d9; background: #fffafa; color: var(--ink);
   border-radius: 9px; padding: 7px 3px; min-width: 0; min-height: 43px; font-size: 12px;
@@ -2033,6 +2033,7 @@ unique(items.map((i) => i.brand)).forEach((b) => {
       });
       
       const sizesEl = card.querySelector(".sizes"), add=card.querySelector(".add-to-bag"), bagLabel=add.querySelector(".bag-label"), live=card.querySelector(".card-message");
+      sizesEl.style.setProperty("--size-columns", String(Math.max(5,(item.sizes || []).length)));
       let selected = state.selectedSizes.get(key), feedbackTimer;
       if (!availableSize(item,selected)) { selected = null; state.selectedSizes.delete(key); }
       function syncSizes() {
