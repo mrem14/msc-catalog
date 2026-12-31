@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/brand/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="stylesheet" href="assets/brand/brand.css">
-  <link rel="stylesheet" href="assets/brand/msc-fixed-background.css">
+  <link rel="stylesheet" href="assets/brand/msc-fixed-background-v2.css">
   <link rel="preload" href="assets/brand/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/brand/fonts/Montserrat-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
@@ -117,30 +117,55 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 .link-btn:hover { text-decoration: underline; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; grid-auto-rows: 1fr; }
 .card {
-  min-width: 0; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--surface); padding: 14px; display: flex; flex-direction: column;
-  gap: 11px; transition: border-color .16s ease, box-shadow .16s ease;
+  min-width: 0; border: 1px solid #efd5da; border-radius: 18px;
+  background: linear-gradient(145deg, #fff8f9, #fdf2f4); padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: border-color .16s ease, box-shadow .16s ease;
 }
-.card:hover { border-color: #e7b6bc; box-shadow: 0 5px 18px rgba(23,23,23,.045); }
-.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; }
-.sku { color: var(--muted); overflow-wrap: anywhere; font-size: 9px; }
-.thumb { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid #f0f0f0; background: #fff;
-  display: grid; place-items: center; overflow: hidden; color: var(--muted); font-size: 12px; }
+.card:hover { border-color: #e9bdc5; box-shadow: 0 6px 22px rgba(82,22,36,.07); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 36px; }
+.sku { min-width: 0; font-size: 12px; color: #393134; overflow-wrap: anywhere; }
+.favorite-btn {
+  border: 0; background: transparent; color: var(--accent); flex: 0 0 40px;
+  width: 40px; height: 40px; padding: 0; font-size: 27px; line-height: 1;
+  display: grid; place-items: center; border-radius: 9px; cursor: pointer;
+}
+.favorite-btn:hover { background: #fbe2e7; }
+.favorite-btn[aria-pressed="true"] { color: var(--accent); }
+.thumb {
+  aspect-ratio: 1 / 1; width: 100%; flex-shrink: 0; border-radius: 13px;
+  border: 1px solid #efdbe0; background: #fff; display: grid; place-items: center;
+  overflow: hidden; color: var(--muted); font-size: 12px; box-shadow: 0 7px 17px rgba(87,36,45,.10);
+}
 .thumb img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.brand-tag { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 600; }
-.card-title { margin: 4px 0 0; font-size: 15px; line-height: 1.35; letter-spacing: -.015em; }
-.price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.price { font: 700 20px/1.2 var(--msc-heading); color: var(--ink); font-variant-numeric: tabular-nums; }
-.price-note { font-size: 11px; color: var(--muted); }
-.sizes { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; margin-top: auto; }
+.product-info { display: grid; gap: 4px; min-width: 0; }
+.brand-tag { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-strong); font-weight: 700; }
+.card-title { margin: 0; font-size: clamp(17px,1.55vw,22px); line-height: 1.22; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.colorway { margin: 0; font-size: 14px; line-height: 1.35; color: #666064; }
+.price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.price { font: 700 clamp(21px,2.1vw,27px)/1.2 var(--msc-heading); color: var(--ink); font-variant-numeric: tabular-nums; }
+.price-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.card-size-section { display: grid; gap: 7px; margin-top: auto; }
+.size-label { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 600; color: #71666a; }
+.sizes { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-content: start; gap: 6px; }
 .size-btn {
-  border: 1px solid #dcdcdc; background: #fff; color: var(--ink); border-radius: 7px;
-  padding: 7px 10px; min-width: 40px; min-height: 38px; font-size: 12px; cursor: pointer;
+  border: 1px solid #eed1d9; background: #fffafa; color: var(--ink);
+  border-radius: 9px; padding: 7px 3px; min-width: 0; min-height: 43px; font-size: 12px;
 }
-.size-btn:hover:not(:disabled) { color: var(--accent-strong); border-color: var(--accent-strong); }
-.size-btn.selected { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
-.size-btn.selected:hover:not(:disabled) { color: #fff; background: #aa1626; }
-.size-btn:disabled { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+.size-btn:hover:not(:disabled) { border-color: var(--accent-strong); color: var(--accent-strong); }
+.size-btn.selected { border-color: var(--accent-strong); background: #ffe5eb; color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent-strong); }
+.size-btn.selected:hover:not(:disabled) { background: #ffdae3; }
+.size-btn:disabled { opacity: .43; text-decoration: line-through; cursor: not-allowed; }
+.add-to-bag {
+  width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid #d40c36; border-radius: 10px; background: linear-gradient(100deg,#e9103b,#f01b42);
+  color: #fff; font: 700 13px/1.2 var(--msc-heading); letter-spacing: .015em; padding: 10px 8px; text-transform: uppercase;
+}
+.add-to-bag:hover:not(:disabled) { background: var(--accent-strong); }
+.add-to-bag:disabled { opacity: .58; cursor: not-allowed; }
+.bag-icon { display: inline-block; position: relative; width: 14px; height: 13px; border: 1.5px solid currentColor; border-radius: 2px; flex: none; }
+.bag-icon::before { content: ""; position: absolute; width: 6px; height: 6px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 6px 6px 0 0; top: -6px; left: 2.5px; }
+.card-message { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .notes { font-size: 12px; color: var(--muted); margin: 0; }
 .edit-guide { margin: 40px 0 50px; padding: 24px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
 .edit-guide h2 { margin: 0 0 8px; font-size: 21px; }
@@ -169,6 +194,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   .search-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wrap { width: calc(100% - 36px); }
+  .card { padding: 16px; }
 }
 @media (max-width: 540px) {
   html { scroll-padding-top: 84px; }
@@ -188,12 +214,12 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   #sortSelect { grid-column: 1 / -1; }
   .chip { padding: 7px 12px; font-size: 12px; }
   .grid { gap: 12px; }
-  .card { padding: 10px; gap: 9px; }
-  .card-title { font-size: 13px; }
-  .price { font-size: 18px; }
-  .card-top { flex-wrap: wrap; gap: 4px; }
-  .size-btn { padding: 7px 8px; min-width: 34px; }
-  .price-row { flex-wrap: wrap; gap: 4px; }
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 18px; gap: 13px; }
+  .card-title { font-size: 21px; }
+  .price { font-size: 25px; }
+  .size-btn { min-height: 44px; font-size: 13px; }
+  .price-row { gap: 4px 8px; }
 }
 @media (max-width: 360px) {
   .grid { grid-template-columns: 1fr; }
@@ -330,6 +356,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
           <input id="hideSoldOutToggle" type="checkbox" checked />
           <span>Hide sold-out items</span>
         </label>
+        <label class="toggle"><input id="favoritesToggle" type="checkbox" /><span>Saved favorites</span></label>
       </div>
 <div id="brandPills" class="chips" role="group" aria-label="Brand filter" style="margin-top:12px"></div>
       <script>document.addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("brandSelect"),w=document.getElementById("brandPills");["ALL","Alo Yoga","Lululemon"].forEach(n=>{const o=[...s.options].find(x=>x.value.toLowerCase()===n.toLowerCase()||(n==="Alo Yoga"&&x.value.toLowerCase()==="alo"));if(!o&&n!=="ALL")s.add(new Option(n,n));const v=o?o.value:n,b=document.createElement("button");b.type="button";b.className="chip";b.style.cssText="padding:12px 22px;font-size:16px";b.textContent=n==="ALL"?"All Brands":n;b.dataset.value=v;b.addEventListener("click",()=>{s.value=v;s.dispatchEvent(new Event("change",{bubbles:true}));});w.appendChild(b);});const sync=()=>w.querySelectorAll("button").forEach(b=>{const on=b.dataset.value===s.value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});s.addEventListener("change",sync);document.getElementById("resetFiltersBtn").addEventListener("click",sync);sync();});</script>
@@ -345,7 +372,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 
     <section id="how-to-edit" class="edit-guide">
       <h2>How to order</h2>
-      <ol class="order-steps"><li>Choose an available size for each item.</li><li>Open your Order Bag and fill in your delivery details.</li><li>Choose a payment method, attach your payment screenshot, and submit your order.</li></ol>
+      <ol class="order-steps"><li>Choose an available size and tap Add to Bag.</li><li>Open your Order Bag and fill in your delivery details.</li><li>Choose a payment method, attach your payment screenshot, and submit your order.</li></ol>
       <p><a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram @marksellsclothes</a> · <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram @marksellsclothes</a>. Confirm availability before ordering.</p>
     </section>
   </main>
@@ -1812,6 +1839,9 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     brand: "ALL",
     sort: "default",
     hideSoldOut: true,
+    favoritesOnly: false,
+    selectedSizes: new Map(),
+    favorites: loadFavorites(),
     selections: [] // { id, size }
   };
 
@@ -1824,6 +1854,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     brandSelect: document.getElementById("brandSelect"),
     sortSelect: document.getElementById("sortSelect"),
     hideSoldOutToggle: document.getElementById("hideSoldOutToggle"),
+    favoritesToggle: document.getElementById("favoritesToggle"),
     resultsCount: document.getElementById("resultsCount"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
     grid: document.getElementById("grid"),
@@ -1880,18 +1911,37 @@ unique(items.map((i) => i.brand)).forEach((b) => {
     opt.textContent = b;
     el.brandSelect.appendChild(opt);
   });
-  function isSelected(id, size) {
-    return state.selections.some((s) => s.id === id && s.size === size);
+  function loadFavorites() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("msc-favorites-v1") || "[]");
+      return new Set(Array.isArray(saved) ? saved.map(String) : []);
+    } catch { return new Set(); }
   }
-
-  function toggleSelection(id, size) {
-    const idx = state.selections.findIndex((s) => s.id === id && s.size === size);
-    if (idx >= 0) state.selections.splice(idx, 1);
-    else state.selections.push({ id, size, qty: 1 });
-    renderGrid();
+  function saveFavorites() {
+    try { localStorage.setItem("msc-favorites-v1", JSON.stringify([...state.favorites])); } catch {}
+  }
+  function availableSize(item, size) {
+    return item.status !== "sold-out" && (item.sizes || []).includes(size) && !(item.soldOutSizes || []).includes(size);
+  }
+  function addToBag(item, size) {
+    if (!availableSize(item,size)) return "Choose available size";
+    const existing = state.selections.find(s => s.id === item.id && s.size === size);
+    if (existing && (existing.qty || 1) >= 5) return "Max 5 per size";
+    if (state.selections.reduce((sum,s)=>sum+(s.qty||1),0) >= 20 || (!existing && state.selections.length >= 12)) return "Bag limit reached";
+    if (existing) existing.qty = (existing.qty || 1) + 1;
+    else state.selections.push({id:item.id,size,qty:1});
     renderCart();
+    return "Added to bag";
   }
-
+  function productLabels(item) {
+    const title = String(item.title || "");
+    const split = title.lastIndexOf(" - ");
+    if (split !== -1) {
+      return { name: title.slice(0,split).replace(/\bCUFFED\b/g,"Cuffed"), color: title.slice(split+3).replace(/,?\s*MSRP(?:\s*\$[\d.]+)?\s*$/i,"").replace(/\s*\(sku\s*$/i, "").replace(/,\s*$/,"").trim() };
+    }
+    if (/^Alo Sway Full Zip Hoodie Black$/i.test(title)) return { name: title.slice(0,-6), color:"Black" };
+    return { name:title, color:"" };
+  }
   function fmtMoney(n) {
     return `$${Number(n || 0).toFixed(2)} ${cfg.currency}`;
   }
@@ -1900,6 +1950,7 @@ unique(items.map((i) => i.brand)).forEach((b) => {
     const q = state.q.trim().toLowerCase();
     let list = items.filter((item) => {
       if (state.hideSoldOut && item.status === "sold-out") return false;
+      if (state.favoritesOnly && !state.favorites.has(String(item.id))) return false;
       if (state.category !== "ALL" && item.category !== state.category) return false;
       if (state.brand !== "ALL" && item.brand !== state.brand) return false;
       if (!q) return true;
@@ -1925,42 +1976,92 @@ unique(items.map((i) => i.brand)).forEach((b) => {
     list.forEach((item) => {
       const card = document.createElement("article");
       card.className = "card";
-
-      const soldSet = new Set(item.soldOutSizes || []);
-
+      card.dataset.productId = item.id;
+      const labels = productLabels(item);
+      // Use textContent for catalog fields; the card layout does not change source titles or inventory.
       card.innerHTML = `
         <div class="card-top">
-          <span class="sku">#${item.id} · ${item.sku || "NO-SKU"}</span>
+          <span class="sku"></span>
+          <button class="favorite-btn" type="button"><span aria-hidden="true"></span></button>
         </div>
-        <div class="thumb">
-          ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))" /><template><span>${item.category || "Photo unavailable"}</span></template>` : `<span>Photo unavailable</span>`}
+        <div class="thumb"></div>
+        <div class="product-info">
+          <div class="brand-tag"></div>
+          <h3 class="card-title"></h3>
+          <p class="colorway"></p>
         </div>
-        <div>
-          <div class="brand-tag">${item.brand}</div>
-          <h3 class="card-title">${item.title}</h3>
+        <div class="price-row"><span class="price"></span><span class="price-note"></span></div>
+        <div class="card-size-section">
+          <div class="size-label">Select size</div>
+          <div class="sizes" role="group" aria-label="Select size"></div>
         </div>
-        <div class="price-row">
-          <span class="price">${fmtMoney(item.price)}</span>
-          <span class="price-note">${item.priceNote === "In-stock PDF" ? "" : (item.priceNote || "")}</span>
-        </div>
-        <div class="sizes" aria-label="Sizes"></div>
+        <button class="add-to-bag" type="button" disabled><span class="bag-icon" aria-hidden="true"></span><span class="bag-label">Add to Bag</span></button>
+        <div class="card-message" aria-live="polite"></div>
       `;
+      card.querySelector(".sku").textContent = "#" + item.id + " · " + (item.sku || "NO-SKU");
+      card.querySelector(".brand-tag").textContent = item.brand;
+      card.querySelector(".card-title").textContent = labels.name;
+      const color = card.querySelector(".colorway");
+      color.textContent = labels.color;
+      color.hidden = !labels.color;
+      card.querySelector(".price").textContent = fmtMoney(item.price);
+      const note = card.querySelector(".price-note");
+      note.textContent = item.priceNote === "In-stock PDF" ? "" : (item.priceNote || "");
+      note.hidden = !note.textContent;
 
-      const sizesEl = card.querySelector(".sizes");
-      (item.sizes || []).forEach((sz) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "size-btn";
-        btn.textContent = sz;
-        const isOut = soldSet.has(sz) || item.status === "sold-out";
-        btn.disabled = isOut;
-        btn.setAttribute("aria-label", "Size " + sz + (isOut ? ", unavailable" : ""));
-        if (isOut) btn.title = "Unavailable";
-        if (isSelected(item.id, sz)) btn.classList.add("selected");
-        btn.addEventListener("click", () => toggleSelection(item.id, sz));
+      const thumb = card.querySelector(".thumb");
+      if (item.image) {
+        const img = document.createElement("img");
+        img.src=item.image; img.alt=item.title; img.loading="lazy"; img.decoding="async";
+        img.addEventListener("error",()=>{thumb.textContent=item.category || "Photo unavailable";},{once:true});
+        thumb.appendChild(img);
+      } else { thumb.textContent="Photo unavailable"; }
+      
+      const favorite = card.querySelector(".favorite-btn"), key = String(item.id);
+      function syncFavorite() {
+        const saved = state.favorites.has(key);
+        favorite.setAttribute("aria-pressed",String(saved));
+        favorite.setAttribute("aria-label",(saved?"Remove favorite: ":"Save favorite: ")+item.title);
+        favorite.title = saved ? "Remove favorite" : "Save favorite";
+        favorite.firstElementChild.textContent = saved ? "♥" : "♡";
+      }
+      syncFavorite();
+      favorite.addEventListener("click",()=>{
+        if (state.favorites.has(key)) state.favorites.delete(key); else state.favorites.add(key);
+        saveFavorites();
+        if (state.favoritesOnly && !state.favorites.has(key)) renderGrid(); else syncFavorite();
+      });
+      
+      const sizesEl = card.querySelector(".sizes"), add=card.querySelector(".add-to-bag"), bagLabel=add.querySelector(".bag-label"), live=card.querySelector(".card-message");
+      let selected = state.selectedSizes.get(key), feedbackTimer;
+      if (!availableSize(item,selected)) { selected = null; state.selectedSizes.delete(key); }
+      function syncSizes() {
+        sizesEl.querySelectorAll("button").forEach(btn=>{
+          const on = btn.dataset.size === selected;
+          btn.classList.toggle("selected",on); btn.setAttribute("aria-pressed",String(on));
+        });
+        add.disabled = !availableSize(item,selected);
+        bagLabel.textContent = (item.sizes || []).some(s=>availableSize(item,s)) ? "Add to Bag" : "Sold out";
+        add.title = add.disabled ? "Choose an available size first" : "Add size "+selected+" to Bag";
+        add.setAttribute("aria-label",bagLabel.textContent+" — "+item.title+(selected?" — size "+selected:""));
+      }
+      (item.sizes || []).forEach(sz=>{
+        const btn=document.createElement("button");btn.type="button";btn.className="size-btn";btn.dataset.size=sz;btn.textContent=sz;
+        btn.disabled=!availableSize(item,sz);
+        btn.setAttribute("aria-label","Size "+sz+(btn.disabled?", unavailable":""));
+        if (btn.disabled) btn.title="Unavailable";
+        btn.addEventListener("click",()=>{
+          clearTimeout(feedbackTimer); selected = sz; state.selectedSizes.set(key,sz); syncSizes();
+        });
         sizesEl.appendChild(btn);
       });
-
+      syncSizes();
+      add.addEventListener("click",()=>{
+        clearTimeout(feedbackTimer);
+        const result=addToBag(item,selected);bagLabel.textContent=result;
+        live.textContent=result+" — "+item.title+(selected?" — size "+selected:"");
+        feedbackTimer=setTimeout(()=>{syncSizes();live.textContent="";},1600);
+      });
       el.grid.appendChild(card);
     });
   }
@@ -2120,10 +2221,11 @@ unique(items.map((i) => i.brand)).forEach((b) => {
   el.brandSelect.addEventListener("change", (e) => { state.brand = e.target.value; renderGrid(); });
   el.sortSelect.addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
   el.hideSoldOutToggle.addEventListener("change", (e) => { state.hideSoldOut = e.target.checked; renderGrid(); });
+  el.favoritesToggle.addEventListener("change", (e) => { state.favoritesOnly = e.target.checked; renderGrid(); });
 
   el.resetFiltersBtn.addEventListener("click", () => {
-    state.q = ""; state.category = "ALL"; state.brand = "ALL"; state.sort = "default"; state.hideSoldOut = true;
-    el.searchInput.value = ""; el.categorySelect.value = "ALL"; el.brandSelect.value = "ALL"; el.sortSelect.value = "default"; el.hideSoldOutToggle.checked = true;
+    state.q = ""; state.category = "ALL"; state.brand = "ALL"; state.sort = "default"; state.hideSoldOut = true; state.favoritesOnly = false;
+    el.searchInput.value = ""; el.categorySelect.value = "ALL"; el.brandSelect.value = "ALL"; el.sortSelect.value = "default"; el.hideSoldOutToggle.checked = true; el.favoritesToggle.checked = false;
     collectionStrip?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.category === "ALL"));
     renderGrid();
   });
