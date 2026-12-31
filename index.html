@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="assets/brand/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="stylesheet" href="assets/brand/brand.css">
+  <link rel="stylesheet" href="assets/brand/msc-fixed-background.css">
   <link rel="preload" href="assets/brand/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/brand/fonts/Montserrat-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
@@ -38,7 +39,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body {
   margin: 0; padding: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--msc-body); line-height: 1.5;
+  font-family: var(--msc-body); line-height: 1.5; isolation: isolate;
 }
 button, input, select { font: inherit; }
 button, select { cursor: pointer; }
@@ -46,7 +47,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: 3px solid var(--accent-strong); outline-offset: 3px;
 }
 ::selection { background: var(--tint); color: var(--accent-strong); }
-.bg-mesh { display: none; }
+.bg-mesh { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
 .topbar {
   position: sticky; top: 0; z-index: 20; background: #fff;
@@ -91,7 +92,7 @@ h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 46px); line-height: 1.1; lett
   color: var(--accent-strong);
 }
 .hero-slab strong { font: 700 clamp(17px,2vw,24px)/1.15 var(--msc-heading); white-space: nowrap; }
-.controls { display: grid; gap: 15px; margin-bottom: 16px; }
+.controls { display: grid; gap: 15px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
 .search-row { display: grid; grid-template-columns: minmax(230px, 2fr) repeat(3, minmax(135px, 1fr)); gap: 10px; }
 input[type="search"], select {
   width: 100%; min-width: 0; background: var(--surface); color: var(--ink);
@@ -111,10 +112,10 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 #brandPills { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 0 !important; }
 #brandPills .chip { padding: 8px 15px !important; font-size: 13px !important; }
 .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
-.results-bar { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin: 20px 0 14px; }
+.results-bar { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin: 20px 0 14px; padding: 6px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .link-btn { background: none; border: 0; color: var(--accent-strong); cursor: pointer; font-size: 13px; padding: 6px 0; font-weight: 600; }
 .link-btn:hover { text-decoration: underline; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; grid-auto-rows: 1fr; }
 .card {
   min-width: 0; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); padding: 14px; display: flex; flex-direction: column;
@@ -123,17 +124,6 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 .card:hover { border-color: #e7b6bc; box-shadow: 0 5px 18px rgba(23,23,23,.045); }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; }
 .sku { color: var(--muted); overflow-wrap: anywhere; font-size: 9px; }
-.stock-legend { display: flex; flex-wrap: wrap; gap: 7px 16px; align-items: center; color: var(--muted); font-size: 11px; line-height: 1.4; margin: 0 0 12px; }
-.stock-legend > span { display: inline-flex; align-items: center; gap: 5px; }
-.stock-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #b4b4b4; flex: none; }
-.stock-dot.band-high { background: #22a447; }
-.stock-dot.band-medium { background: #e4ba16; }
-.stock-dot.band-low { background: #f07822; }
-.stock-dot.band-out, .stock-dot.band-unknown { background: #a2a2a2; }
-.size-btn { position: relative; }
-.size-btn .stock-dot { position: absolute; inset: 4px 4px auto auto; width: 7px; height: 7px; }
-.size-btn.selected .stock-dot { box-shadow: 0 0 0 1px #fff; }
-.size-btn:disabled .stock-dot { opacity: .8; }
 .thumb { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid #f0f0f0; background: #fff;
   display: grid; place-items: center; overflow: hidden; color: var(--muted); font-size: 12px; }
 .thumb img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
@@ -142,7 +132,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .price { font: 700 20px/1.2 var(--msc-heading); color: var(--ink); font-variant-numeric: tabular-nums; }
 .price-note { font-size: 11px; color: var(--muted); }
-.sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+.sizes { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; margin-top: auto; }
 .size-btn {
   border: 1px solid #dcdcdc; background: #fff; color: var(--ink); border-radius: 7px;
   padding: 7px 10px; min-width: 40px; min-height: 38px; font-size: 12px; cursor: pointer;
@@ -192,6 +182,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   .hero-slab { justify-items: start; border: 0; padding: 2px 0 0; }
   .hero-slab strong { font-size: 13px; }
   .lead { font-size: 14px; }
+  .controls { padding: 10px; }
   .search-row { gap: 8px; }
   .search-row input { grid-column: 1 / -1; }
   #sortSelect { grid-column: 1 / -1; }
@@ -199,7 +190,6 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   .grid { gap: 12px; }
   .card { padding: 10px; gap: 9px; }
   .card-title { font-size: 13px; }
-  .stock-legend { gap: 5px 11px; font-size: 10px; }
   .price { font-size: 18px; }
   .card-top { flex-wrap: wrap; gap: 4px; }
   .size-btn { padding: 7px 8px; min-width: 34px; }
@@ -212,7 +202,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   /* Checkout: adapted to MSC's own red-and-white brand. */
   [hidden] { display: none !important; }
   .checkout { padding: 28px 0 58px; }
-  .checkout-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+  .checkout-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
   .checkout-heading h1 { margin:0; font-size:clamp(27px,4vw,40px); }
   .checkout-heading a { color:var(--accent-strong); font-size:14px; font-weight:600; text-decoration:none; }
   .checkout-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:start; gap:22px; }
@@ -336,13 +326,6 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
       </div>
 
       <div class="filter-row">
-        <div id="statusChips" class="chips" role="group" aria-label="Availability filter">
-          <button class="chip active" data-status="ALL" type="button">All</button>
-          <button class="chip" data-status="in-stock" type="button">In Stock</button>
-          <button class="chip" data-status="low-stock" type="button">Low Stock</button>
-          <button class="chip" data-status="sold-out" type="button">Sold Out</button>
-        </div>
-
         <label class="toggle">
           <input id="hideSoldOutToggle" type="checkbox" checked />
           <span>Hide sold-out items</span>
@@ -358,11 +341,6 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
       <button id="resetFiltersBtn" class="link-btn" type="button">Reset filters</button>
     </section>
 
-    <div class="stock-legend" aria-label="Stock indicator legend">
-      <span><i class="stock-dot band-high" aria-hidden="true"></i>In stock</span>
-      <span><i class="stock-dot band-medium" aria-hidden="true"></i>Getting Low</span>
-      <span><i class="stock-dot band-low" aria-hidden="true"></i>Less than 10 in stock</span>
-    </div>
     <section id="grid" class="grid" aria-live="polite"></section>
 
     <section id="how-to-edit" class="edit-guide">
@@ -1878,7 +1856,6 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     q: "",
     category: "ALL",
     brand: "ALL",
-    status: "ALL",
     sort: "default",
     hideSoldOut: true,
     selections: [] // { id, size }
@@ -1892,7 +1869,6 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     categorySelect: document.getElementById("categorySelect"),
     brandSelect: document.getElementById("brandSelect"),
     sortSelect: document.getElementById("sortSelect"),
-    statusChips: document.getElementById("statusChips"),
     hideSoldOutToggle: document.getElementById("hideSoldOutToggle"),
     resultsCount: document.getElementById("resultsCount"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
@@ -1969,10 +1945,9 @@ unique(items.map((i) => i.brand)).forEach((b) => {
   function getFiltered() {
     const q = state.q.trim().toLowerCase();
     let list = items.filter((item) => {
-      if (state.hideSoldOut && state.status !== "sold-out" && item.status === "sold-out") return false;
+      if (state.hideSoldOut && item.status === "sold-out") return false;
       if (state.category !== "ALL" && item.category !== state.category) return false;
       if (state.brand !== "ALL" && item.brand !== state.brand) return false;
-      if (state.status !== "ALL" && item.status !== state.status) return false;
       if (!q) return true;
       const hay = `${item.id} ${item.brand} ${item.title} ${item.sku} ${item.category} ${item.tag || ""}`.toLowerCase();
       return hay.includes(q);
@@ -2025,16 +2000,8 @@ unique(items.map((i) => i.brand)).forEach((b) => {
         btn.textContent = sz;
         const isOut = soldSet.has(sz) || item.status === "sold-out";
         btn.disabled = isOut;
-        const allowedBands = ["high", "medium", "low"];
-        const reportedBand = item.stockBands?.[sz];
-        const tier = isOut ? "out" : allowedBands.includes(reportedBand) ? reportedBand : "unknown";
-        const stockLabels = { high: "In stock", medium: "Getting Low", low: "Less than 10 in stock", out: "Unavailable", unknown: "Stock level unverified" };
-        const dot = document.createElement("span");
-        dot.className = "stock-dot band-" + tier;
-        dot.setAttribute("aria-hidden", "true");
-        btn.appendChild(dot);
-        btn.setAttribute("aria-label", "Size " + sz + ", " + stockLabels[tier]);
-        btn.title = stockLabels[tier];
+        btn.setAttribute("aria-label", "Size " + sz + (isOut ? ", unavailable" : ""));
+        if (isOut) btn.title = "Unavailable";
         if (isSelected(item.id, sz)) btn.classList.add("selected");
         btn.addEventListener("click", () => toggleSelection(item.id, sz));
         sizesEl.appendChild(btn);
@@ -2200,19 +2167,9 @@ unique(items.map((i) => i.brand)).forEach((b) => {
   el.sortSelect.addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
   el.hideSoldOutToggle.addEventListener("change", (e) => { state.hideSoldOut = e.target.checked; renderGrid(); });
 
-  el.statusChips.querySelectorAll(".chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      el.statusChips.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      state.status = chip.dataset.status;
-      renderGrid();
-    });
-  });
-
   el.resetFiltersBtn.addEventListener("click", () => {
-    state.q = ""; state.category = "ALL"; state.brand = "ALL"; state.status = "ALL"; state.sort = "default"; state.hideSoldOut = true;
+    state.q = ""; state.category = "ALL"; state.brand = "ALL"; state.sort = "default"; state.hideSoldOut = true;
     el.searchInput.value = ""; el.categorySelect.value = "ALL"; el.brandSelect.value = "ALL"; el.sortSelect.value = "default"; el.hideSoldOutToggle.checked = true;
-    el.statusChips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.status === "ALL"));
     collectionStrip?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.category === "ALL"));
     renderGrid();
   });
