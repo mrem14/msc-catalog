@@ -346,6 +346,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
           Browse available styles and colors. Choose your sizes and build your order.
         </p>
         <div class="hero-meta" id="dispatchNote"></div>
+        <div class="hero-meta">Some product images are AI-styled illustrations.</div>
       </div>
       <div class="hero-slab"><strong id="heroTotal">0 ITEMS</strong></div>
     </section>
@@ -2024,7 +2025,7 @@ unique(items.map((i) => i.brand)).forEach((b) => {
       color.hidden = !labels.color;
       card.querySelector(".price").textContent = fmtMoney(item.price);
       const note = card.querySelector(".price-note");
-      note.textContent = item.priceNote === "In-stock PDF" ? "" : (item.priceNote || "");
+      note.textContent = ["In-stock PDF", "AI-styled product photo"].includes(item.priceNote) ? "" : (item.priceNote || "");
       note.hidden = !note.textContent;
 
       const thumb = card.querySelector(".thumb");
