@@ -18,19 +18,18 @@ const PAGE_STYLE = [
   ".field:focus-within{box-shadow:0 0 0 4px #ffffff66}",
   ".field input{width:100%;min-width:0;background:transparent;border:0;outline:0;padding:18px 20px;text-align:center;font:700 clamp(14px,3.8vw,19px)/1.2 MSCDisplay,Arial,sans-serif;letter-spacing:2.5px;color:#171717;border-radius:0;min-height:60px}",
   ".field input::placeholder{color:#262626;opacity:1}",
-  ".submit{flex:none;display:grid;place-items:center;height:42px;width:0;border:0;border-radius:10px;background:#e91634;color:white;font:700 24px/1 Arial,sans-serif;padding:0;opacity:0;overflow:hidden;transition:width .15s,opacity .15s,margin .15s;cursor:pointer}",
-  ".field:focus-within .submit,.field:has(input:not(:placeholder-shown)) .submit{width:43px;margin-right:8px;opacity:1}",
+  ".submit{flex:none;display:grid;place-items:center;height:42px;min-width:63px;margin-right:8px;border:0;border-radius:10px;background:#e91634;color:white;font:700 12px/1 MSCDisplay,Arial,sans-serif;padding:0 10px;opacity:1;cursor:pointer}",
   ".submit:focus-visible{outline:3px solid #171717;outline-offset:2px}",
   ".error{margin:12px 0 0;padding:10px 13px;background:#fff;color:#a50b23;border-radius:10px;text-align:center;font:700 13px/1.45 Arial,sans-serif}",
   ".sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
-  "@media(max-width:540px){.entry{width:min(100%,340px)}.letters{font-size:clamp(16rem,47vmax,35rem);top:48%;left:50%}.field{min-height:58px;border-radius:13px}.field input{min-height:58px;font-size:16px;letter-spacing:2.1px}}",
+  "@media(max-width:540px){.entry{width:min(100%,340px)}.letters{font-size:clamp(16rem,47vmax,35rem);top:48%;left:50%}.field{min-height:58px;border-radius:13px}.field input{min-height:58px;font-size:13px;letter-spacing:1.3px}}",
   "@media(prefers-reduced-motion:reduce){*{transition:none!important}}"
 ].join("\n");
 
 function entrance(message = "", status = 200) {
   // Only fixed, application-authored messages are passed here.
   const safeMessage = message.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5102e"><meta name="robots" content="noindex,nofollow"><title>MSC — Enter Password</title><link rel="icon" href="/assets/brand/icons/favicon-32x32.png"><style>'+PAGE_STYLE+'</style></head><body><main class="entrance"><div class="art" aria-hidden="true"><div class="letters">MSC</div></div><form class="entry" method="post" action="'+LOGIN_PATH+'"><label class="sr-only" for="password">Enter MSC access password</label><div class="field"><input id="password" name="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="ENTER PASSWORD" maxlength="128" required'+(message?' aria-describedby="entry-error"':'')+'><button type="submit" class="submit" aria-label="Unlock catalog">→</button></div>'+(message?'<p class="error" id="entry-error" role="alert">'+safeMessage+'</p>':'')+'</form></main></body></html>';
+  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5102e"><meta name="robots" content="noindex,nofollow"><title>MSC — Enter Password</title><link rel="icon" href="/assets/brand/icons/favicon-32x32.png"><style>'+PAGE_STYLE+'</style></head><body><main class="entrance"><div class="art" aria-hidden="true"><div class="letters">MSC</div></div><form class="entry" method="post" action="'+LOGIN_PATH+'"><label class="sr-only" for="password">Enter MSC access password</label><div class="field"><input id="password" name="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="ENTER PASSWORD" maxlength="128" required'+(message?' aria-describedby="entry-error"':'')+'><button type="submit" class="submit" aria-label="Unlock catalog">ENTER</button></div>'+(message?'<p class="error" id="entry-error" role="alert">'+safeMessage+'</p>':'')+'</form></main></body></html>';
   return new Response(html, {status,headers:{
     "Content-Type":"text/html; charset=utf-8",
     "Cache-Control":"private, no-store, max-age=0",
@@ -74,7 +73,7 @@ export async function onRequest(context) {
   const url=new URL(request.url);
   const path=url.pathname;
   const secret=typeof env.MSC_ACCESS_PASSWORD==="string"?env.MSC_ACCESS_PASSWORD:"";
-  if(path===PREVIEW_PATH && (request.method==="GET"||request.method==="HEAD"))return entrance();
+  if(path===PREVIEW_PATH && (request.method==="GET"||request.method==="HEAD"))return secret ? entrance() : entrance("Store password protection is not configured yet.");
   if(path===LOGIN_PATH){
     if(request.method!=="POST")return entrance();
     if(!secret)return entrance("Store access is not enabled yet.",503);

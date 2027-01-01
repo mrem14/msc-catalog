@@ -317,7 +317,80 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   @media(max-width:900px) { .checkout-grid { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:14px; } .checkout-card { padding:20px; } }
   @media(max-width:760px) { .checkout-grid { grid-template-columns:1fr; } .summary-card { position:static; grid-row:1; } .checkout-card { padding:19px; } .checkout-heading { margin-bottom:17px; } .checkout { padding-top:20px; } }
   @media(max-width:400px) { .checkout-fields .address-row { grid-template-columns:1fr 1fr; } .checkout-fields .address-row label:first-child { grid-column:1/-1; } .checkout-fields .field-group { grid-template-columns:1fr; } .checkout-card { padding:15px; } .pay-details { padding:14px; } .summary-item { grid-template-columns:52px minmax(0,1fr) auto; gap:8px; } .summary-item img,.summary-placeholder { width:52px; height:52px; } }
-  </style>
+  
+/* Compact red-and-white catalog. Keep the viewport artwork fixed. */
+#top { max-width: 820px; padding-bottom: 20px; }
+.sourcing-hero { display: block; margin: 18px 0 12px; padding: 23px 20px 18px; border-radius: 13px; border-left: 4px solid var(--accent); box-shadow: 0 4px 12px #17171716; }
+.sourcing-hero h1 { font-size: clamp(20px, 4vw, 29px); line-height: 1.17; letter-spacing: -.035em; margin: 0 0 5px; }
+.sourcing-examples { margin: 0 0 7px; font-size: 14px; font-style: italic; line-height: 1.4; }
+.sourcing-contact { margin: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.sourcing-contact a, .guide-links a { color: inherit; text-underline-offset: 2px; }
+.sourcing-contact a:hover, .guide-links a:hover { color: var(--accent-strong); }
+.sourcing-label { display: inline-block; margin-top: 5px; border: 1px solid #e0e0e0; background: #f8f8f8; border-radius: 999px; font-size: 11px; line-height: 1.35; padding: 2px 8px; font-weight: 600; color: #4b4b4b; }
+.order-guide { background: #fff; border: 1px solid #dedede; border-radius: 12px; box-shadow: 0 3px 9px #1717170d; padding: 12px; margin: 0 0 12px; }
+.order-guide h2 { margin: 0 0 8px; font-size: 16px; line-height: 1.25; letter-spacing: -.02em; }
+.quick-order { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+.quick-order li { min-width: 0; display: flex; flex-direction: column; gap: 2px; background: #f8f8f8; border: 1px solid #e3e3e3; border-radius: 8px; padding: 8px 10px; line-height: 1.3; }
+.quick-order strong { font-weight: 700; font-size: 13px; }
+.quick-order span { font-size: 12px; color: #4c4c4c; }
+.guide-links { margin: 8px 0 0; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+#catalog { display: grid; gap: 8px; margin: 0; padding: 12px; border-radius: 12px; box-shadow: 0 3px 10px #17171713; }
+.catalog-search { position: relative; min-width: 0; }
+.catalog-search::before { content: ""; position: absolute; left: 12px; top: 50%; width: 10px; height: 10px; border: 1.5px solid #686868; border-radius: 50%; transform: translateY(-62%); pointer-events: none; }
+.catalog-search::after { content: ""; position: absolute; left: 22px; top: calc(50% + 4px); width: 6px; height: 1.5px; background: #686868; transform: rotate(45deg); pointer-events: none; }
+#searchInput { padding: 8px 11px 8px 33px; min-height: 39px; }
+#collectionStrip { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: thin; padding: 2px 1px 3px; }
+#collectionStrip .chip { flex: 0 0 auto; min-height: 30px; padding: 5px 12px; font-size: 12px; line-height: 1.25; white-space: nowrap; }
+#collectionStrip .chip.active { background: var(--accent); border-color: var(--accent); }
+#catalog .filter-selects { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+#catalog .filter-selects select { min-width: 0; min-height: 38px; padding: 6px 5px 6px 8px; font-size: 12px; }
+#catalog #sortSelect { grid-column: auto; }
+#catalog .filter-row { flex-wrap: nowrap; gap: 6px; }
+.filter-toggles { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+#catalog .toggle { color: var(--ink); border: 1px solid #dedede; border-radius: 999px; min-height: 30px; padding: 4px 8px; font-size: 11px; gap: 5px; white-space: nowrap; }
+#catalog .toggle input { width: 13px; height: 13px; margin: 0; flex: none; }
+#resetFiltersBtn { padding: 6px 0; font-size: 11px; flex: none; white-space: nowrap; }
+#top .results-bar { display: block; padding: 0; margin: 14px 0 9px; color: #252525; border: 0; border-radius: 0; background: transparent; font-size: 13px; }
+.results-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; color: #575757; font-size: 10px; line-height: 1.35; margin-top: 3px; }
+#top .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#top .card { box-shadow: 0 2px 7px #1717170a; }
+#top .thumb { border-color: #ededed; box-shadow: none; }
+.favorite-btn span { font-family: Arial, sans-serif; }
+@media(max-width:540px) {
+  #top { width: calc(100% - 24px); }
+  .topbar-inner { min-height: 65px; padding: 8px 0; }
+  .brand-logo { width: clamp(120px,33vw,165px); }
+  .nav-links .btn { min-height: 38px; padding: 7px 9px; font-size: 11px; }
+  .sourcing-hero { padding: 18px 12px 12px; margin: 15px 0 10px; }
+  .sourcing-hero h1 { font-size: 19px; }
+  .sourcing-examples { font-size: 12px; margin-bottom: 5px; }
+  .sourcing-contact { font-size: 11px; }
+  .sourcing-label { font-size: 10px; }
+  .order-guide { margin-bottom: 10px; padding: 9px; }
+  .order-guide h2 { font-size: 13px; margin-bottom: 6px; }
+  .quick-order { gap: 5px; }
+  .quick-order li { padding: 6px 5px; gap: 3px; }
+  .quick-order strong { font-size: 10.5px; }
+  .quick-order span { font-size: 10px; }
+  .guide-links { margin-top: 7px; font-size: 10px; }
+  #catalog { padding: 9px; gap: 6px; }
+  #searchInput { font-size: 12px; min-height: 36px; }
+  #collectionStrip { gap: 5px; }
+  #collectionStrip .chip { min-height: 29px; font-size: 11px; padding: 5px 10px; }
+  #catalog .filter-selects { gap: 5px; }
+  #catalog .filter-selects select { font-size: 10.5px; min-height: 34px; }
+  #catalog .toggle { font-size: 10px; padding: 3px 6px; min-height: 29px; gap: 4px; }
+  #resetFiltersBtn { font-size: 10px; }
+  #top .results-bar { margin: 12px 0 8px; font-size: 12px; }
+  .results-meta { font-size: 9px; margin-top: 2px; }
+}
+@media(max-width:360px) {
+  #top { width: calc(100% - 16px); }
+  #catalog .filter-selects select { font-size: 10px; padding-left: 5px; }
+  #catalog .toggle { padding: 3px 5px; }
+  .quick-order strong { font-size: 10px; }
+}
+</style>
 </head>
 <body>
   <div class="bg-mesh" aria-hidden="true"></div>
@@ -339,61 +412,53 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   </header>
 
   <main id="top" class="wrap">
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>In-Stock Catalog</h1>
-        <p id="tagline" class="lead">
-          Browse available styles and colors. Choose your sizes and build your order.
-        </p>
-        <div class="hero-meta" id="dispatchNote"></div>
-        <div class="hero-meta">Some product images are AI-styled illustrations.</div>
-      </div>
-      <div class="hero-slab"><strong id="heroTotal">0 ITEMS</strong></div>
+    <section class="hero sourcing-hero">
+      <h1>Looking for something specific?</h1>
+      <p class="sourcing-examples">(Shoes, bags, hats, designer, streetwear, etc.)</p>
+      <p class="sourcing-contact">Message us on <a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram</a> &amp; <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram</a> <strong>@marksellsclothes</strong> | We will find it!</p>
+      <span class="sourcing-label">Sourcing Available</span>
     </section>
 
-    <section id="catalog" class="controls">
+    <section id="how-to-edit" class="order-guide">
+      <h2>How to Order</h2>
+      <ol class="quick-order">
+        <li><strong>1. Choose Size</strong><span>Choose size &amp; Add to Bag</span></li>
+        <li><strong>2. Delivery</strong><span>Fill delivery details</span></li>
+        <li><strong>3. Payment</strong><span>Pay &amp; attach screenshot</span></li>
+      </ol>
+      <p class="guide-links"><a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram</a> &amp; <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram</a> @marksellsclothes · Confirm availability before ordering.</p>
+    </section>
+
+    <section id="catalog" class="controls" aria-label="Catalog filters">
+      <div class="catalog-search">
+        <input id="searchInput" type="search" aria-label="Search catalog" placeholder="Search SKU, brand, colorway, or item..." autocomplete="off" />
+      </div>
       <div id="collectionStrip" class="chips" role="group" aria-label="Collections">
-  <button class="chip active" data-category="ALL" type="button">All</button>
-</div>
-      <div class="search-row">
-        <input id="searchInput" type="search" placeholder="Search SKU, brand, colorway, or item..." autocomplete="off" />
-        <select id="categorySelect" aria-label="Filter by category">
-          <option value="ALL">All Categories</option>
-        </select>
-        <select id="brandSelect" aria-label="Filter by brand">
-          <option value="ALL">All Brands</option>
-        </select>
+        <button class="chip active" data-category="ALL" type="button" aria-pressed="true">All</button>
+      </div>
+      <div class="search-row filter-selects">
+        <select id="categorySelect" aria-label="Filter by category"><option value="ALL">Category: All</option></select>
+        <select id="brandSelect" aria-label="Filter by brand"><option value="ALL">Brand: All</option></select>
         <select id="sortSelect" aria-label="Sort items">
           <option value="default">Sort: Index #</option>
-          <option value="price-asc">Price: Low → High</option>
-          <option value="price-desc">Price: High → Low</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
         </select>
       </div>
-
       <div class="filter-row">
-        <label class="toggle">
-          <input id="hideSoldOutToggle" type="checkbox" checked />
-          <span>Hide sold-out items</span>
-        </label>
-        <label class="toggle"><input id="favoritesToggle" type="checkbox" /><span>Saved favorites</span></label>
+        <div class="filter-toggles">
+          <label class="toggle"><input id="hideSoldOutToggle" type="checkbox" checked /><span>In Stock Only</span></label>
+          <label class="toggle"><input id="favoritesToggle" type="checkbox" /><span>Saved</span></label>
+        </div>
+        <button id="resetFiltersBtn" class="link-btn" type="button">Reset Filters</button>
       </div>
-<div id="brandPills" class="chips" role="group" aria-label="Brand filter" style="margin-top:12px"></div>
-      <script>document.addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("brandSelect"),w=document.getElementById("brandPills");["ALL","Alo Yoga","Lululemon"].forEach(n=>{const o=[...s.options].find(x=>x.value.toLowerCase()===n.toLowerCase()||(n==="Alo Yoga"&&x.value.toLowerCase()==="alo"));if(!o&&n!=="ALL")s.add(new Option(n,n));const v=o?o.value:n,b=document.createElement("button");b.type="button";b.className="chip";b.style.cssText="padding:12px 22px;font-size:16px";b.textContent=n==="ALL"?"All Brands":n;b.dataset.value=v;b.addEventListener("click",()=>{s.value=v;s.dispatchEvent(new Event("change",{bubbles:true}));});w.appendChild(b);});const sync=()=>w.querySelectorAll("button").forEach(b=>{const on=b.dataset.value===s.value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});s.addEventListener("change",sync);document.getElementById("resetFiltersBtn").addEventListener("click",sync);sync();});</script>
-      
     </section>
 
     <section class="results-bar">
       <span id="resultsCount">Showing 0 items</span>
-      <button id="resetFiltersBtn" class="link-btn" type="button">Reset filters</button>
+      <div class="results-meta"><span id="dispatchNote"></span><span>Some product images are AI-styled illustrations.</span></div>
     </section>
-
     <section id="grid" class="grid" aria-live="polite"></section>
-
-    <section id="how-to-edit" class="edit-guide">
-      <h2>How to order</h2>
-      <ol class="order-steps"><li>Choose an available size and tap Add to Bag.</li><li>Open your Order Bag and fill in your delivery details.</li><li>Choose a payment method, attach your payment screenshot, and submit your order.</li></ol>
-      <p><a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram @marksellsclothes</a> · <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram @marksellsclothes</a>. Confirm availability before ordering.</p>
-    </section>
   </main>
 
   <main id="checkout" class="wrap checkout" hidden>
@@ -1865,9 +1930,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   };
 
   const el = {
-    tagline: document.getElementById("tagline"),
     dispatchNote: document.getElementById("dispatchNote"),
-    heroTotal: document.getElementById("heroTotal"),
     searchInput: document.getElementById("searchInput"),
     categorySelect: document.getElementById("categorySelect"),
     brandSelect: document.getElementById("brandSelect"),
@@ -1883,27 +1946,28 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     cartSubtotal: document.getElementById("cartSubtotal"),
     clearListBtn: document.getElementById("clearListBtn")
   };
-
-  if (cfg.tagline) el.tagline.textContent = cfg.tagline;
   if (cfg.dispatchNote) el.dispatchNote.textContent = cfg.dispatchNote;
-  el.heroTotal.textContent = `${items.length} ITEMS`;
 
   const unique = (arr) => [...new Set(arr.filter(Boolean))].sort(); 
   
-  unique(items.map((i) => i.category)).forEach((c) => {
+  const categoryLabels = {"Active Tops":"Tops","Hoodies & Pullovers":"Hoodies"};
+  const categoryOrder = ["Active Tops","Bottoms","Hoodies & Pullovers","Leggings","Sets","Skirts"];
+  const categories = unique(items.map(i => i.category)).sort((a,b)=>(categoryOrder.indexOf(a)===-1?99:categoryOrder.indexOf(a))-(categoryOrder.indexOf(b)===-1?99:categoryOrder.indexOf(b)));
+  categories.forEach((c) => {
     const opt = document.createElement("option");
     opt.value = c;
-    opt.textContent = c;
+    opt.textContent = categoryLabels[c] || c;
     el.categorySelect.appendChild(opt);
   });
  const collectionStrip = document.getElementById("collectionStrip");
 
-  unique(items.map((i) => i.category)).forEach((c) => {
+  categories.forEach((c) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "chip";
     btn.dataset.category = c;
-    btn.textContent = c;
+    btn.textContent = categoryLabels[c] || c;
+    btn.setAttribute("aria-pressed","false");
     collectionStrip.appendChild(btn);
   });
 
@@ -1915,6 +1979,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     el.categorySelect.value = cat;
     collectionStrip.querySelectorAll(".chip").forEach((c) => {
       c.classList.toggle("active", c.dataset.category === cat);
+      c.setAttribute("aria-pressed", String(c.dataset.category === cat));
     });
     renderGrid();
   });
@@ -1922,6 +1987,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   el.categorySelect.addEventListener("change", (e) => {
     collectionStrip.querySelectorAll(".chip").forEach((c) => {
       c.classList.toggle("active", c.dataset.category === e.target.value);
+      c.setAttribute("aria-pressed",String(c.dataset.category === e.target.value));
     });
   }); 
 unique(items.map((i) => i.brand)).forEach((b) => {
@@ -2042,7 +2108,7 @@ unique(items.map((i) => i.brand)).forEach((b) => {
         favorite.setAttribute("aria-pressed",String(saved));
         favorite.setAttribute("aria-label",(saved?"Remove favorite: ":"Save favorite: ")+item.title);
         favorite.title = saved ? "Remove favorite" : "Save favorite";
-        favorite.firstElementChild.textContent = saved ? "♥" : "♡";
+        favorite.firstElementChild.textContent = saved ? "\u2665\uFE0E" : "\u2661";
       }
       syncFavorite();
       favorite.addEventListener("click",()=>{
@@ -2246,7 +2312,7 @@ unique(items.map((i) => i.brand)).forEach((b) => {
   el.resetFiltersBtn.addEventListener("click", () => {
     state.q = ""; state.category = "ALL"; state.brand = "ALL"; state.sort = "default"; state.hideSoldOut = true; state.favoritesOnly = false;
     el.searchInput.value = ""; el.categorySelect.value = "ALL"; el.brandSelect.value = "ALL"; el.sortSelect.value = "default"; el.hideSoldOutToggle.checked = true; el.favoritesToggle.checked = false;
-    collectionStrip?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.category === "ALL"));
+    collectionStrip.querySelectorAll(".chip").forEach(c => { c.classList.toggle("active",c.dataset.category === "ALL"); c.setAttribute("aria-pressed",String(c.dataset.category === "ALL")); });
     renderGrid();
   });
 
