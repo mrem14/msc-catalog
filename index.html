@@ -47,7 +47,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: 3px solid var(--accent-strong); outline-offset: 3px;
 }
 ::selection { background: var(--accent-strong); color: #fff; }
-.bg-mesh { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.bg-mesh { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; }
 .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
 .topbar {
   position: sticky; top: 0; z-index: 20; background: #fff;
@@ -60,7 +60,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .brand-logo { display: block; width: 218px; height: auto; object-fit: contain; }
 .nav-links { display: flex; align-items: center; gap: 24px; }
-.nav-links a { color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; }
+.nav-links a { color: var(--accent-strong); text-decoration: none; font-size: 13px; font-weight: 600; }
 .nav-links a:hover { color: var(--accent-strong); }
 .btn {
   border: 1px solid var(--line); border-radius: 8px; padding: 11px 16px;
@@ -267,7 +267,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
   .payment-choice:has(input:checked) { border-color:var(--accent); background:var(--tint); box-shadow:0 0 0 1px var(--accent); }
   .payment-choice input { accent-color:var(--accent-strong); width:17px; height:17px; margin:0 2px 0 0; }
   .pay-icon { display:flex; justify-content:center; align-items:center; width:34px; height:34px; flex:none; border-radius:8px; font-family:var(--msc-heading); color:#fff; font-size:15px; font-weight:700; }
-  .cash-icon { background:#138a3c; } .zelle-icon { background:#6d35bb; } .apple-icon { background:#202020; font-size:10px; }
+  .zelle-icon { background:#6d35bb; } .apple-icon { background:#202020; font-size:10px; }
   .pay-details { border:1px solid #dedede; background:var(--tint); border-radius:12px; margin-top:20px; padding:19px; }
   .pay-step { font-size:11px; color:var(--accent-strong); font-weight:700; text-transform:uppercase; letter-spacing:.07em; margin:0 0 7px; }
   .recipient { margin-top:13px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:14px; background:#fff; border:1px solid #dedede; border-radius:9px; }
@@ -324,7 +324,9 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 .sourcing-hero h1 { font-size: clamp(20px, 4vw, 29px); line-height: 1.17; letter-spacing: -.035em; margin: 0 0 5px; }
 .sourcing-examples { margin: 0 0 7px; font-size: 14px; font-style: italic; line-height: 1.4; }
 .sourcing-contact { margin: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
-.sourcing-contact a, .guide-links a { color: inherit; text-underline-offset: 2px; }
+.sourcing-contact a, .guide-links a { color: var(--accent-strong); text-underline-offset: 2px; }
+.social-handle, a:not(.btn), .recipient strong { color: var(--accent-strong); }
+a:not(.btn):hover { color: #a81020; }
 .sourcing-contact a:hover, .guide-links a:hover { color: var(--accent-strong); }
 .sourcing-label { display: inline-block; margin-top: 5px; border: 1px solid #e0e0e0; background: #f8f8f8; border-radius: 999px; font-size: 11px; line-height: 1.35; padding: 2px 8px; font-weight: 600; color: #4b4b4b; }
 .order-guide { background: #fff; border: 1px solid #dedede; border-radius: 12px; box-shadow: 0 3px 9px #1717170d; padding: 12px; margin: 0 0 12px; }
@@ -415,7 +417,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     <section class="hero sourcing-hero">
       <h1>Looking for something specific?</h1>
       <p class="sourcing-examples">(Shoes, bags, hats, designer, streetwear, etc.)</p>
-      <p class="sourcing-contact">Message us on <a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram</a> &amp; <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram</a> <strong>@marksellsclothes</strong> | We will find it!</p>
+      <p class="sourcing-contact">Message us on <a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram</a> &amp; <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram</a> <strong class="social-handle">@marksellsclothes</strong> | We will find it!</p>
       <span class="sourcing-label">Sourcing Available</span>
     </section>
 
@@ -426,7 +428,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
         <li><strong>2. Delivery</strong><span>Fill delivery details</span></li>
         <li><strong>3. Payment</strong><span>Pay &amp; attach screenshot</span></li>
       </ol>
-      <p class="guide-links"><a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram</a> &amp; <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram</a> @marksellsclothes · Confirm availability before ordering.</p>
+      <p class="guide-links"><a href="https://www.instagram.com/marksellsclothes/" target="_blank" rel="noopener noreferrer">Instagram</a> &amp; <a href="https://t.me/marksellsclothes" target="_blank" rel="noopener noreferrer">Telegram</a> <strong class="social-handle">@marksellsclothes</strong> · Confirm availability before ordering.</p>
     </section>
 
     <section id="catalog" class="controls" aria-label="Catalog filters">
@@ -456,7 +458,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
 
     <section class="results-bar">
       <span id="resultsCount">Showing 0 items</span>
-      <div class="results-meta"><span id="dispatchNote"></span><span>Some product images are AI-styled illustrations.</span></div>
+      <div class="results-meta"><span id="dispatchNote"></span><span>Product photos are illustrative.</span></div>
     </section>
     <section id="grid" class="grid" aria-live="polite"></section>
   </main>
@@ -486,7 +488,6 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
         <section class="checkout-section">
           <h2>Payment method</h2><p class="checkout-sub">Select a payment method to view the recipient and total.</p>
           <fieldset class="payment-list" aria-label="Payment method">
-            <label class="payment-choice"><input type="radio" name="payment" value="cashapp" required><span class="pay-icon cash-icon" aria-hidden="true">$</span> Cash App</label>
             <label class="payment-choice"><input type="radio" name="payment" value="zelle" required><span class="pay-icon zelle-icon" aria-hidden="true">Z</span> Zelle</label>
             <label class="payment-choice"><input type="radio" name="payment" value="applepay" required><span class="pay-icon apple-icon" aria-hidden="true">Pay</span> Apple Pay <span style="font-size:11px;color:var(--muted);font-weight:400">(Apple Cash)</span></label>
           </fieldset>
@@ -1849,7 +1850,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     "brand": "Lululemon",
     "category": "Sets",
     "price": 135,
-    "priceNote": "AI-styled product photo",
+    "priceNote": "",
     "tag": "",
     "notes": "",
     "inventorySource": "external",
@@ -1875,7 +1876,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     "brand": "Lululemon",
     "category": "Sets",
     "price": 135,
-    "priceNote": "AI-styled product photo",
+    "priceNote": "",
     "tag": "",
     "notes": "",
     "inventorySource": "external",
@@ -1900,7 +1901,7 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 17px; height
     "brand": "Lululemon",
     "category": "Sets",
     "price": 135,
-    "priceNote": "AI-styled product photo",
+    "priceNote": "",
     "tag": "",
     "notes": "",
     "inventorySource": "external",
@@ -2091,7 +2092,7 @@ unique(items.map((i) => i.brand)).forEach((b) => {
       color.hidden = !labels.color;
       card.querySelector(".price").textContent = fmtMoney(item.price);
       const note = card.querySelector(".price-note");
-      note.textContent = ["In-stock PDF", "AI-styled product photo"].includes(item.priceNote) ? "" : (item.priceNote || "");
+      note.textContent = item.priceNote === "In-stock PDF" ? "" : (item.priceNote || "");
       note.hidden = !note.textContent;
 
       const thumb = card.querySelector(".thumb");
@@ -2162,7 +2163,6 @@ unique(items.map((i) => i.brand)).forEach((b) => {
   const feedback = document.getElementById("orderFeedback");
   const submitButton = document.getElementById("placeOrder");
   const payments = {
-    cashapp: { name: "Cash App", recipient: "$BristaNapier", guide: "Open Cash App and enter the $Cashtag above." },
     zelle: { name: "Zelle", recipient: "252-258-3406", guide: "Open Zelle through your participating banking app and verify the recipient." },
     applepay: { name: "Apple Pay (Apple Cash)", recipient: "252-258-3406", guide: "On a compatible Apple device, use Apple Cash in Messages to send to this number after confirming the recipient." }
   };
