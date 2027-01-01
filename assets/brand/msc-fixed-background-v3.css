@@ -1,0 +1,11 @@
+/* User-supplied MSC artwork: fixed viewport layer, no tiling or scroll movement. */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-color: #fff;
+  background-image: url("graphics/msc-background-20261231.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
